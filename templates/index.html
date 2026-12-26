@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Қайда ұшамыз?</h1>
+<form class="search" action="{{ url_for('index') }}">
+  <input name="q" value="{{ search }}" placeholder="Қала немесе рейс коды" aria-label="Іздеу">
+  <button>Іздеу</button>
+</form>
+
+{% for card in cards %}
+<article class="ticket">
+  <div>
+    <h2>{{ card.flight.route }}</h2>
+    <p>{{ card.day | kz_date }}, сағат {{ card.time }}. Рейс {{ card.flight.code }}</p>
+  </div>
+  <div class="stub">
+    <strong>{{ card.price | money }} ₸</strong>
+    {% if card.flight.seats > 0 %}
+      <span>Бос орын: {{ card.flight.seats }} / {{ card.capacity }}</span>
+      <a class="button" href="{{ url_for('flight_page', code=card.flight.code) }}">Орын таңдау</a>
+    {% else %}
+      <span>Бос орын жоқ</span>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<p>Мұндай рейс табылмады. Басқа қаланы жазып көріңіз.</p>
+{% endfor %}
+{% endblock %}

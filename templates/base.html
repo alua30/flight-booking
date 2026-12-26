@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Рейстер{% endblock %} | Flight Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="{{ url_for('index') }}">Flight Booking</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Рейстер</a>
+      <a href="{{ url_for('bookings_page') }}">Броньдар</a>
+      <a href="{{ url_for('new_flight') }}">Рейс қосу</a>
+    </nav>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="message {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Рейс қосу{% endblock %}
+{% block content %}
+<h1>Рейс қосу</h1>
+<form class="panel" method="post">
+  <label>Рейс коды <input name="code" value="{{ form.code }}" placeholder="AB555" maxlength="8" required></label>
+  <label>Қайдан <input name="origin" value="{{ form.origin }}" maxlength="40" required></label>
+  <label>Қайда <input name="target" value="{{ form.target }}" maxlength="40" required></label>
+  <label>Күні <input type="date" name="day" value="{{ form.day }}" required></label>
+  <label>Уақыты <input type="time" name="time" value="{{ form.time }}" required></label>
+  <label>Бағасы, ₸ <input type="number" name="price" value="{{ form.price }}" min="1" required></label>
+  <label>Орын саны (ең көбі {{ max_seats }})
+    <input type="number" name="capacity" value="{{ form.capacity }}" min="1" max="{{ max_seats }}" required></label>
+  <button>Қосу</button>
+</form>
+{% endblock %}

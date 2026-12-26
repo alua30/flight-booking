@@ -1,0 +1,71 @@
+:root {
+  --ink: #14284b;
+  --muted: #56657f;
+  --line: #c9d4e5;
+  --sky: #e9f0f8;
+  --accent: #c8401f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.5 "Segoe UI", Arial, sans-serif; }
+
+header { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center;
+         justify-content: space-between; padding: 16px 24px; background: var(--ink); }
+header a { color: white; text-decoration: none; }
+header nav { display: flex; flex-wrap: wrap; gap: 20px; }
+header nav a:hover { text-decoration: underline; }
+.logo { font-size: 20px; font-weight: 700; }
+
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0 0 16px; font-size: 34px; line-height: 1.2; }
+h2 { margin: 0; font-size: 22px; }
+
+input { width: 100%; padding: 10px 12px; border: 1px solid #8493ab; border-radius: 6px;
+        background: white; color: inherit; font: inherit; }
+button, .button { display: inline-block; padding: 10px 18px; border: 0; border-radius: 6px;
+                  background: var(--accent); color: white; font: inherit; font-weight: 600;
+                  text-decoration: none; white-space: nowrap; cursor: pointer; }
+button:hover, .button:hover { background: #a63216; }
+button:disabled { background: #8493ab; cursor: default; }
+button.quiet { background: white; color: var(--accent); border: 1px solid var(--accent); }
+:focus-visible { outline: 3px solid #4d8fe0; outline-offset: 2px; }
+
+.search { display: flex; gap: 10px; margin-bottom: 24px; }
+.message { padding: 12px 16px; border-radius: 6px; background: #d9f0e0; color: #14522b; }
+.message.error { background: #fbdfd8; color: #8a2410; }
+
+/* Билет: оң жағы үзік сызықпен бөлінген */
+.ticket { display: flex; margin-bottom: 14px; background: white; border-radius: 10px; }
+.ticket > div { flex: 1; padding: 20px 24px; }
+.ticket p { margin: 6px 0 0; color: var(--muted); }
+.ticket .stub { flex: 0 0 230px; display: flex; flex-direction: column; gap: 8px;
+                align-items: flex-start; border-left: 2px dashed var(--line); }
+.stub strong { font-size: 22px; }
+
+.booking { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.cabin { display: grid; grid-template-columns: repeat(3, 44px) 20px repeat(3, 44px); gap: 8px; margin: 0;
+         padding: 20px; border: 0; border-radius: 10px; background: white; }
+.cabin legend { float: left; grid-column: 1 / -1; font-weight: 600; }
+/* Үшінші орыннан кейін өткел қалады */
+.seat:nth-of-type(6n+4) { grid-column: 5; }
+.seat input { position: absolute; opacity: 0; width: 1px; }
+.seat span { display: block; padding: 8px 0; border: 1px solid #7f9cc7; border-radius: 6px 6px 10px 10px;
+             background: #dfeaf8; font-size: 14px; text-align: center; cursor: pointer; }
+.seat input:checked + span { background: var(--accent); border-color: var(--accent); color: white; }
+.seat input:disabled + span { background: #d5d9e0; border-color: #d5d9e0; color: #69758a; cursor: default; }
+.seat input:focus-visible + span { outline: 3px solid #4d8fe0; outline-offset: 2px; }
+
+.panel { flex: 1 1 280px; display: grid; gap: 14px; justify-items: start; padding: 24px;
+         background: white; border-radius: 10px; }
+.panel label { width: 100%; font-weight: 600; }
+.panel input { font-weight: 400; }
+.legend { margin: 0; color: var(--muted); font-size: 15px; }
+.legend i { display: inline-block; width: 14px; height: 14px; margin-left: 8px; border-radius: 3px; vertical-align: -2px; }
+.free { background: #dfeaf8; border: 1px solid #7f9cc7; }
+.chosen { background: var(--accent); }
+.taken { background: #d5d9e0; }
+
+@media (max-width: 620px) {
+  .ticket { flex-direction: column; }
+  .ticket .stub { flex: auto; border-left: 0; border-top: 2px dashed var(--line); }
+  .cabin { grid-template-columns: repeat(3, 1fr) 12px repeat(3, 1fr); width: 100%; }
+}

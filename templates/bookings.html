@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Броньдар{% endblock %}
+{% block content %}
+<h1>Броньдар</h1>
+{% for booking in bookings %}
+<article class="ticket">
+  <div>
+    <h2>{{ booking.passenger }}</h2>
+    <p>{{ booking.route }}, {{ booking.day | kz_date }}, сағат {{ booking.time }}. Рейс {{ booking.code }}</p>
+  </div>
+  <div class="stub">
+    <strong>{{ booking.seat }}</strong>
+    <form method="post" action="{{ url_for('cancel', booking_id=booking.id) }}">
+      <button class="quiet">Броньды жою</button>
+    </form>
+  </div>
+</article>
+{% else %}
+<p>Әзірге бронь жоқ. <a href="{{ url_for('index') }}">Рейс таңдаңыз</a>.</p>
+{% endfor %}
+{% endblock %}

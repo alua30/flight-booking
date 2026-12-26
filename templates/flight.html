@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ card.flight.code }}{% endblock %}
+{% block content %}
+<h1>{{ card.flight.route }}</h1>
+<p>Рейс {{ card.flight.code }}, {{ card.day | kz_date }}, сағат {{ card.time }}.
+   Бағасы {{ card.price | money }} ₸. Бос орын: {{ card.flight.seats }} / {{ card.capacity }}.</p>
+
+<form class="booking" method="post" action="{{ url_for('book', code=card.flight.code) }}">
+  <fieldset class="cabin">
+    <legend>Орынды таңдаңыз</legend>
+    {% for seat in seats %}
+    <label class="seat">
+      <input type="radio" name="seat" value="{{ seat }}" required {% if seat in taken %}disabled{% endif %}>
+      <span>{{ seat }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <div class="panel">
+    <label>Жолаушының аты-жөні
+      <input name="passenger" maxlength="60" required>
+    </label>
+    <button {% if card.flight.seats == 0 %}disabled{% endif %}>Брондау</button>
+    <p class="legend"><i class="free"></i> бос <i class="chosen"></i> таңдалған <i class="taken"></i> бос емес</p>
+  </div>
+</form>
+{% endblock %}
